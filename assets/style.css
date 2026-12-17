@@ -37,7 +37,7 @@
   .page{max-width:var(--maxw);margin:0 auto;padding:clamp(32px,6vw,64px) clamp(20px,4vw,40px) 64px}
 
   .masthead{margin-bottom:44px;padding-bottom:22px;border-bottom:1px solid var(--border)}
-  .identity{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:36px;align-items:end;margin-bottom:22px}
+  .identity{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:36px;align-items:end}
   .photo{display:block;width:140px;height:140px;object-fit:cover;border:1px solid var(--border)}
   .name{font-family:var(--serif);font-weight:500;font-size:3.2rem;line-height:1;margin:0 0 12px}
   .role{font-weight:500;margin:0}
@@ -45,14 +45,8 @@
   .links{display:flex;flex-wrap:wrap;gap:4px 20px;list-style:none;padding:0;margin:10px 0 0;font-size:.94rem}
   .links .mail{color:var(--muted);user-select:all}
 
-  /* Section nav, lab-site style: dashed underline on hover, solid on the current one. */
-  nav.toc{display:flex;flex-wrap:wrap;align-items:center;gap:6px clamp(12px,3vw,26px);font-size:1rem}
-  nav.toc a{color:var(--muted);padding-bottom:2px;border-bottom:1.5px dashed transparent}
-  nav.toc a:hover{color:var(--accent);border-bottom:1.5px solid var(--accent)}
-  nav.toc a.active{color:var(--text);font-weight:600;border-bottom:1.5px solid var(--text)}
-
-  .theme{margin-left:auto;background:none;border:1px solid var(--border);border-radius:0;
-         color:var(--muted);font:inherit;font-size:.85rem;padding:3px 10px;cursor:pointer;
+  .theme{background:none;border:1px solid var(--border);border-radius:0;
+         color:var(--muted);font:inherit;font-size:.8rem;padding:1px 9px;cursor:pointer;
          display:inline-flex;align-items:center;gap:7px;transition:.15s}
   .theme:hover{border-color:var(--accent);color:var(--accent)}
   .theme svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.8}
@@ -125,7 +119,6 @@
     .row .inst,.row .sub,.pub h3,.pub .authors,.pub .plinks{grid-column:1}
     .pub .venue{order:3;margin-top:4px}
     .pub h3{order:1}.pub .authors{order:2}.pub .plinks{order:4}
-    .theme{margin-left:0}
   }
 
   /* ---------- Standalone subpages (news.html, blog) ---------- */
