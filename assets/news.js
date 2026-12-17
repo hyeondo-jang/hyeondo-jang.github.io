@@ -25,11 +25,17 @@
     { emoji: '🏫', date: '2025.03', body: 'I began my M.S. at POSTECH, where I am advised by <a href="https://namhoonlee.github.io">Namhoon Lee</a>.' }
   ];
 
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function label(d) { // '2026.11' -> 'Nov 2026'
+    var p = d.split('.');
+    return MONTHS[parseInt(p[1], 10) - 1] + ' ' + p[0];
+  }
+
   function render(listEl, limit) {
     if (!listEl) return 0;
     var items = (typeof limit === 'number' && limit > 0) ? NEWS.slice(0, limit) : NEWS;
     listEl.innerHTML = items.map(function (n) {
-      return '<li><time>' + n.date + '</time><span class="body"><span class="emoji" aria-hidden="true">' + n.emoji + '</span>' + n.body + '</span></li>';
+      return '<li><time>' + label(n.date) + '</time><span class="body"><span class="emoji" aria-hidden="true">' + n.emoji + '</span>' + n.body + '</span></li>';
     }).join('');
     return NEWS.length;
   }

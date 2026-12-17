@@ -1,24 +1,27 @@
-/* Theme: POSTECH Crimson, classic serif. Square corners everywhere, no pills. After editing, bump ?v= on the style.css <link> in every page
+/* Theme: lab style (opt.postech.ac.kr) in a CV layout. EB Garamond for names and
+   headings, Inter for text, the lab's deep blue for links. Square corners everywhere.
+   After editing, bump ?v= on the style.css <link> in every page
    (index, news, blog, blog/*), or browsers keep the cached copy for up to 10 minutes. */
   :root{
-    --bg:#fbfafa; --surface:#ffffff; --text:#1e1a1c; --muted:#5f5759;
-    --faint:#958b8e; --border:#ece6e7; --accent:#a6193c; --accent-2:#85122f;
-    --chip-bg:#f7e9ec; --sel:#f2cdd6; --award:#a6193c;
-    --sans:"Source Serif 4","Source Serif Pro",Georgia,"Times New Roman",serif;
+    --bg:#ffffff; --surface:#ffffff; --text:#111111; --body:#374151; --muted:#6b7280;
+    --faint:#8b93a1; --border:#e2e6f0; --accent:#1b3a8a; --accent-2:#3b6fd4;
+    --chip-bg:#f4f6fa; --sel:#dbe4f8; --award:#b3261e; --uline:#c4cde3;
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    --serif:"EB Garamond",Georgia,"Times New Roman",serif;
     --label:var(--sans);
     --mono:"IBM Plex Mono","SF Mono",ui-monospace,Menlo,Consolas,monospace;
-    --maxw:1040px;
+    --maxw:960px; --meta:176px;
   }
   /* Default is always white/light; dark applies only via the toggle (data-theme="dark"). */
   :root[data-theme="light"]{
-    --bg:#fbfafa; --surface:#ffffff; --text:#1e1a1c; --muted:#5f5759;
-    --faint:#958b8e; --border:#ece6e7; --accent:#a6193c; --accent-2:#85122f;
-    --chip-bg:#f7e9ec; --sel:#f2cdd6; --award:#a6193c;
+    --bg:#ffffff; --surface:#ffffff; --text:#111111; --body:#374151; --muted:#6b7280;
+    --faint:#8b93a1; --border:#e2e6f0; --accent:#1b3a8a; --accent-2:#3b6fd4;
+    --chip-bg:#f4f6fa; --sel:#dbe4f8; --award:#b3261e; --uline:#c4cde3;
   }
   :root[data-theme="dark"]{
-    --bg:#141012; --surface:#1c1719; --text:#ece6e7; --muted:#ada3a5;
-    --faint:#7a6f72; --border:#2d2528; --accent:#f0748f; --accent-2:#f598ac;
-    --chip-bg:#2a1a1f; --sel:#4a2230; --award:#f0748f;
+    --bg:#0f1218; --surface:#151922; --text:#eef0f4; --body:#c3c8d2; --muted:#8b93a1;
+    --faint:#6b7382; --border:#252b36; --accent:#8fb0ff; --accent-2:#b5c9ff;
+    --chip-bg:#171d28; --sel:#24345c; --award:#ff8a80; --uline:#34436b;
   }
 
   *{box-sizing:border-box}
@@ -26,128 +29,114 @@
   html{scroll-behavior:smooth}
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
   body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);
-       font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;}
+       font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;}
+  a{color:var(--accent);text-decoration:none;transition:color .15s}
+  a:hover{color:var(--accent-2)}
 
-  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(20px,5vw,56px);
-        display:grid;grid-template-columns:236px 1fr;gap:clamp(28px,5vw,64px);
-        align-items:start;}
+  /* ---------- Page frame: masthead on top, one column below ---------- */
+  .page{max-width:var(--maxw);margin:0 auto;padding:clamp(32px,6vw,64px) clamp(20px,4vw,40px) 64px}
 
-  /* ---------- Sidebar ---------- */
-  .side{position:sticky;top:0;align-self:start;padding:clamp(36px,6vh,64px) 0 40px;}
-  .avatar{width:118px;height:118px;border-radius:0;background:
-      radial-gradient(120% 120% at 30% 20%,color-mix(in srgb,var(--accent) 26%,var(--surface)),var(--surface));
-      border:1px solid var(--border);display:grid;place-items:center;
-      font-family:var(--sans);font-size:2rem;font-weight:600;color:var(--accent);
-      letter-spacing:.02em;margin-bottom:20px;overflow:hidden;}
-  .avatar img{width:100%;height:100%;object-fit:cover;display:block}
-  .name{font-size:1.75rem;font-weight:600;letter-spacing:-.005em;line-height:1.2;margin:0}
-  .name .kr{color:var(--faint);font-weight:500;font-size:1rem;margin-left:.4em}
-  .role{color:var(--muted);font-size:.92rem;margin:.5rem 0 0}
-  .role a{color:var(--accent);text-decoration:none}
-  .role a:hover{color:var(--accent-2)}
-  .meta{color:var(--faint);font-size:.86rem;margin:.35rem 0 0}
+  .masthead{margin-bottom:44px;padding-bottom:22px;border-bottom:1px solid var(--border)}
+  .identity{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:36px;align-items:end;margin-bottom:22px}
+  .photo{display:block;width:140px;height:140px;object-fit:cover;border:1px solid var(--border)}
+  .name{font-family:var(--serif);font-weight:500;font-size:3rem;line-height:1;margin:0 0 12px}
+  .role{font-weight:500;margin:0}
+  .meta{color:var(--muted);font-size:.94rem;font-weight:300;margin:0}
+  .links{display:flex;flex-wrap:wrap;gap:4px 20px;list-style:none;padding:0;margin:10px 0 0;font-size:.94rem}
+  .links .mail{color:var(--muted);user-select:all}
 
-  .links{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-direction:column;gap:2px}
-  .links a{display:flex;align-items:center;gap:9px;padding:5px 0;color:var(--muted);
-           text-decoration:none;font-size:.88rem;transition:color .15s}
-  .links a:hover{color:var(--accent)}
-  .links svg{width:15px;height:15px;flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:1.7}
-  .links svg.solid{fill:currentColor;stroke:none}
+  /* Section nav, lab-site style: dashed underline on hover, solid on the current one. */
+  nav.toc{display:flex;flex-wrap:wrap;align-items:center;gap:6px clamp(12px,3vw,26px);font-size:.95rem}
+  nav.toc a{color:var(--muted);padding-bottom:2px;border-bottom:1.5px dashed transparent}
+  nav.toc a:hover{color:var(--accent);border-bottom:1.5px solid var(--accent)}
+  nav.toc a.active{color:var(--text);font-weight:600;border-bottom:1.5px solid var(--text)}
 
-  nav.toc{margin-top:26px;padding-top:22px;border-top:1px solid var(--border);
-          display:flex;flex-direction:column;gap:1px}
-  nav.toc a{font-family:var(--label);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;
-            color:var(--faint);text-decoration:none;padding:5px 0;transition:color .15s}
-  nav.toc a:hover,nav.toc a.active{color:var(--accent)}
-
-  .theme{margin-top:24px;background:none;border:1px solid var(--border);border-radius:0;
-         color:var(--muted);font-family:var(--label);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;
-         padding:6px 10px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:.15s}
+  .theme{margin-left:auto;background:none;border:1px solid var(--border);border-radius:0;
+         color:var(--muted);font:inherit;font-size:.85rem;padding:3px 10px;cursor:pointer;
+         display:inline-flex;align-items:center;gap:7px;transition:.15s}
   .theme:hover{border-color:var(--accent);color:var(--accent)}
   .theme svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.8}
 
-  /* ---------- Content ---------- */
-  main{padding:clamp(36px,6vh,64px) 0 80px;min-width:0}
-  section{margin-bottom:46px;scroll-margin-top:28px}
-  section:last-child{margin-bottom:24px}
-  .eyebrow{font-family:var(--label);font-size:.76rem;letter-spacing:.16em;font-weight:600;
-           text-transform:uppercase;color:var(--text);margin:0 0 16px;max-width:none;display:flex;align-items:center;gap:12px}
-  .eyebrow::after{content:"";flex:1;height:1px;background:var(--text);opacity:.18}
-
-  /* 72ch (serif) keeps prose readable; author lists and section notes opt out below. */
+  /* ---------- Sections ---------- */
+  main{min-width:0}
+  section{scroll-margin-top:28px}
+  section+section{margin-top:44px}
+  h2.head{font-family:var(--serif);font-weight:500;font-size:1.7rem;line-height:1.2;
+          margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid var(--border)}
   p{margin:0 0 .9em;max-width:72ch}
-  main a{color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 30%,transparent);transition:.15s}
-  main a:hover{border-bottom-color:var(--accent)}
-  strong{font-weight:650}
+  .about p{font-weight:300;color:var(--body)}
+  .about p:last-child{margin-bottom:0}
+  main a{text-decoration:underline;text-decoration-color:var(--uline);text-underline-offset:3px}
+  main a:hover{text-decoration-color:currentColor}
+  strong{font-weight:600}
+
+  /* Every list below shares one layout: a date or venue column, then the entry. */
+  .news,.pub,.row{display:grid;grid-template-columns:var(--meta) minmax(0,1fr);column-gap:24px}
 
   /* News */
-  .news{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
-  .news li{display:grid;grid-template-columns:5.4rem 1fr;gap:14px;font-size:.93rem}
+  .news{list-style:none;margin:0;padding:0;row-gap:12px}
+  .news li{display:contents}
+  .news time{color:var(--muted);font-size:.92rem;font-variant-numeric:tabular-nums;padding-top:2px;white-space:nowrap}
+  .news .body{font-weight:300;color:var(--body)}
   .news .emoji{margin-right:.4em}
-  .news time{font-family:var(--label);font-size:.86rem;color:var(--faint);
-             font-variant-numeric:tabular-nums;padding-top:.12rem;white-space:nowrap}
-  .news .body{color:var(--text)}
+  .news-more{margin:16px 0 0;font-size:.92rem;color:var(--muted)}
+  .news-more[hidden]{display:none}
 
-  /* Publications */
-  .pub{padding:15px 0;border-top:1px solid var(--border)}
-  .pub:first-of-type{border-top:none;padding-top:2px}
-  .pub h3{margin:0 0 4px;font-size:1.04rem;font-weight:600;line-height:1.35}
-  .pub .authors{color:var(--muted);font-size:.86rem;margin:0 0 4px;max-width:none}
-  .pub .authors .me{color:var(--text);font-weight:650}
-  .pub .venue{font-family:var(--label);font-size:.88rem;color:var(--muted);
-              font-style:italic;margin:0 0 7px}
-  .pub .venue .award{color:var(--award);font-weight:600;font-style:normal}
-  .pub .plinks{display:flex;gap:14px;flex-wrap:wrap}
-  .pub .plinks a{font-family:var(--label);font-size:.86rem;color:var(--accent);border-bottom:none}
-  .pub .plinks a::before{content:"[";color:var(--faint)}
-  .pub .plinks a::after{content:"]";color:var(--faint)}
-  .pub .plinks a:hover{border-bottom:none;text-decoration:underline}
-  /* Sits under the section rule, pulled up against the .eyebrow's 16px gap. */
-  .pubnote{text-align:right;color:var(--faint);font-size:.78rem;max-width:none;
-           margin:-10px 0 12px}
+  /* Publications: venue and award in the left column */
+  .pubnote{text-align:right;color:var(--faint);font-size:.82rem;max-width:none;margin:-10px 0 12px}
+  .pub{align-items:start}
+  .pub+.pub{margin-top:20px;padding-top:18px;border-top:1px solid var(--border)}
+  .pub .venue{grid-column:1;grid-row:1 / span 3;margin:0;color:var(--accent);font-weight:600;font-size:.94rem;line-height:1.6}
+  .pub .venue .award{display:block;color:var(--award);font-size:.8rem;line-height:1.45;margin-top:2px}
+  .pub h3{grid-column:2;margin:0 0 2px;font-size:1rem;font-weight:500;line-height:1.55}
+  .pub .authors{grid-column:2;color:var(--muted);font-size:.9rem;font-weight:300;margin:0;max-width:none}
+  .pub .authors .me{color:var(--text);font-weight:600}
+  .pub .plinks{grid-column:2;display:flex;gap:14px;flex-wrap:wrap;margin-top:4px;font-size:.9rem}
+  .pub .plinks a{text-decoration:none}
+  .pub .plinks a::before{content:"["}
+  .pub .plinks a::after{content:"]"}
   .placeholder{color:var(--faint);font-style:italic}
 
-  /* Education / rows */
-  .row{display:grid;grid-template-columns:1fr auto;gap:8px 16px;padding:11px 0;
-       border-top:1px solid var(--border);align-items:baseline}
-  .row:first-of-type{border-top:none}
-  .row .inst{font-weight:600;font-size:.95rem}
-  .row .sub{color:var(--muted);font-size:.86rem;grid-column:1/-1;margin-top:-2px}
-  .row .when{font-family:var(--label);font-size:.86rem;color:var(--faint);
-             font-variant-numeric:tabular-nums;white-space:nowrap}
+  /* Projects, experience, education, awards: dates in the left column */
+  .row{align-items:start}
+  .row+.row{margin-top:12px}
+  .row .when{grid-column:1;grid-row:1 / span 2;color:var(--muted);font-size:.92rem;
+             font-variant-numeric:tabular-nums;padding-top:2px}
+  .row .inst{grid-column:2;font-weight:500}
+  .row .sub{grid-column:2;color:var(--muted);font-size:.9rem;font-weight:300}
 
-  .note{margin-top:8px;font-size:.8rem;color:var(--faint);background:var(--chip-bg);
-        border:1px dashed var(--border);border-radius:0;padding:9px 12px;max-width:64ch}
+  .note{margin-top:8px;font-size:.82rem;color:var(--faint);background:var(--chip-bg);
+        border:1px dashed var(--border);border-radius:0;padding:9px 12px;max-width:72ch}
 
-  footer{border-top:1px solid var(--border);padding-top:18px;margin-top:8px;
-         font-family:var(--label);font-size:.8rem;color:var(--faint);letter-spacing:.02em}
+  footer{border-top:1px solid var(--border);padding-top:20px;margin-top:56px;
+         font-size:.82rem;color:var(--muted)}
 
   a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:0}
 
-  @media (max-width:760px){
-    .wrap{grid-template-columns:1fr;gap:8px}
-    .side{position:static;padding-bottom:8px}
-    nav.toc{flex-flow:row wrap;gap:4px 16px}
-    main{padding-top:24px}
-    .news li{grid-template-columns:1fr}
-    .news time{padding-top:0}
+  @media (max-width:680px){
+    .identity{grid-template-columns:minmax(0,1fr) 96px;gap:18px;align-items:start}
+    .photo{width:96px;height:96px}
+    .name{font-size:2.3rem}
+    .news,.pub,.row{grid-template-columns:minmax(0,1fr)}
+    .news{row-gap:2px}
+    .news .body{margin-bottom:10px}
+    .row .when,.pub .venue{grid-column:1;grid-row:auto}
+    .row .when{order:-1}
+    .row .inst,.row .sub,.pub h3,.pub .authors,.pub .plinks{grid-column:1}
+    .pub .venue{order:3;margin-top:4px}
+    .pub h3{order:1}.pub .authors{order:2}.pub .plinks{order:4}
+    .theme{margin-left:0}
   }
 
-  /* ---------- "See all news" link under the preview list ---------- */
-  .news-more{margin:16px 0 0;font-size:.86rem;color:var(--muted)}
-  .news-more[hidden]{display:none}
-
-  /* ---------- Standalone subpages (news.html) ---------- */
-  .subpage{max-width:760px;margin:0 auto;
-           padding:clamp(36px,6vh,64px) clamp(20px,5vw,56px) 80px}
+  /* ---------- Standalone subpages (news.html, blog) ---------- */
+  .subpage{max-width:var(--maxw);margin:0 auto;
+           padding:clamp(32px,6vw,64px) clamp(20px,4vw,40px) 64px}
   .subpage .topbar{display:flex;align-items:center;justify-content:space-between;
-                   gap:16px;margin-bottom:22px}
-  .subpage .theme{margin-top:0}
-  .subpage .backlink{font-family:var(--label);font-size:.78rem;letter-spacing:.02em;
-                     color:var(--faint);text-decoration:none;border-bottom:none;transition:color .15s}
+                   gap:16px;margin-bottom:26px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+  .subpage .theme{margin-left:0}
+  .subpage .backlink{font-family:var(--serif);font-size:1.25rem;color:var(--text);text-decoration:none}
   .subpage .backlink:hover{color:var(--accent)}
-  .subpage h1{font-size:1.45rem;font-weight:650;letter-spacing:-.01em;margin:0 0 26px}
-  .subpage footer{margin-top:44px}
+  .subpage h1{font-family:var(--serif);font-size:2.4rem;font-weight:500;line-height:1.1;margin:0 0 26px}
 
   /* ======================================================================
      Blog: index list (blog.html) and long-form posts (blog/*.html)
@@ -178,7 +167,7 @@
   .postlist{list-style:none;margin:0;padding:0}
   .postlist li{padding:16px 0;border-top:1px solid var(--border)}
   .postlist li:first-child{border-top:none;padding-top:2px}
-  .postlist h2{margin:0 0 5px;font-size:1.02rem;font-weight:650;line-height:1.35}
+  .postlist h2{margin:0 0 5px;font-size:1.05rem;font-weight:600;line-height:1.4}
   .postlist h2 a{color:var(--text);border-bottom:1px solid transparent}
   .postlist h2 a:hover{color:var(--accent);border-bottom-color:var(--accent)}
   .postlist .when{font-family:var(--label);font-size:.74rem;color:var(--faint);
@@ -192,7 +181,7 @@
                 letter-spacing:.03em;margin:-14px 0 22px}
   .post .byline a{color:var(--faint)}
   .post .byline a:hover{color:var(--accent)}
-  .post h2{font-size:1.12rem;font-weight:650;letter-spacing:-.005em;
+  .post h2{font-family:var(--serif);font-size:1.6rem;font-weight:500;line-height:1.2;
            margin:44px 0 14px;padding-top:16px;border-top:1px solid var(--border)}
   .post h2 .num{font-family:var(--mono);font-size:.82rem;font-weight:600;
                 color:var(--accent);margin-right:.55em;letter-spacing:.02em}
@@ -211,6 +200,7 @@
   .post .toc-box ol{list-style:none;padding:0;margin:0;
                     columns:2;column-gap:26px;font-size:.88rem}
   .post .toc-box li{margin-bottom:3px;break-inside:avoid}
+  .post .toc-box a{text-decoration:none}
   .post .toc-box .n{font-family:var(--mono);font-size:.76rem;color:var(--faint);
                     margin-right:.5em}
 
