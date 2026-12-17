@@ -12,6 +12,7 @@
   'use strict';
 
   var NEWS = [
+    { emoji: '🎉', date: '2026.12', body: 'Our paper on unifying sparsification and quantization of LLMs has been accepted to ICLR 2027!' },
     { emoji: '✈️', date: '2026.11', body: 'I will be attending BMVC 2026. See you in Lancaster! 🇬🇧' },
     { emoji: '✈️', date: '2026.10', body: 'I will be attending EMNLP 2026. See you in Budapest! 🇭🇺' },
     { emoji: '🏆', date: '2026.08', body: 'I was selected for the NRF Research Grant for Master’s Students.' },
