@@ -42,8 +42,16 @@
   .name{font-family:var(--serif);font-weight:500;font-size:3.2rem;line-height:1;margin:0 0 12px}
   .role{font-weight:500;margin:0}
   .meta{color:var(--muted);font-size:.97rem;margin:0}
-  .links{display:flex;flex-wrap:wrap;gap:4px 20px;list-style:none;padding:0;margin:10px 0 0;font-size:.94rem}
-  .links .mail{color:var(--muted);user-select:all}
+  /* Icon-only links; the name is in aria-label and the hover title. */
+  .links{display:flex;flex-wrap:wrap;align-items:center;gap:6px;list-style:none;padding:0;margin:14px 0 0}
+  .links a,.links .theme{display:grid;place-items:center;width:36px;height:36px;color:var(--muted);
+                          border:1px solid var(--border);background:none;padding:0;transition:.15s}
+  .links a:hover,.links .theme:hover{color:var(--accent);border-color:var(--accent)}
+  .links svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6}
+  .links svg.solid{fill:currentColor;stroke:none}
+  .links .theme svg{width:18px;height:18px}
+  .links li:last-child{margin-left:6px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
   .theme{background:none;border:1px solid var(--border);border-radius:0;
          color:var(--muted);font:inherit;font-size:.8rem;padding:1px 9px;cursor:pointer;
