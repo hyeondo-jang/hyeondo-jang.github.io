@@ -87,13 +87,18 @@
   /* Publications: venue and award in the left column */
   .pubnote{text-align:right;color:var(--faint);font-size:.82rem;max-width:none;margin:-10px 0 12px}
   .pub{align-items:start}
+  /* Year headings group the papers; the first one sits right under the section rule. */
+  .year{font-family:var(--serif);font-weight:500;font-size:1.3rem;line-height:1.2;color:var(--muted);margin:32px 0 12px}
+  .pubnote+.year{margin-top:0}
   .pub+.pub{margin-top:20px;padding-top:18px;border-top:1px solid var(--border)}
-  .pub .venue{grid-column:1;grid-row:1 / span 3;margin:0;color:var(--accent);font-weight:600;font-size:.94rem;line-height:1.6}
-  .pub .venue .award{display:block;color:var(--award);font-size:.84rem;line-height:1.45;margin-top:2px}
-  .pub h3{grid-column:2;margin:0 0 2px;font-size:1.04rem;font-weight:500;line-height:1.55}
-  .pub .authors{grid-column:2;color:var(--muted);font-size:.94rem;margin:0;max-width:none}
+  /* Title, authors, venue, links in one full-width column, like the lab's publication list. */
+  .pub h3,.pub .authors,.pub .venue,.pub .plinks{grid-column:1 / -1}
+  .pub h3{margin:0 0 2px;font-size:1.04rem;font-weight:500;line-height:1.55}
+  .pub .authors{color:var(--muted);font-size:.94rem;margin:0;max-width:none}
+  .pub .venue{margin:2px 0 0;color:var(--accent);font-weight:500;font-size:.94rem}
+  .pub .venue .award{color:var(--award);font-weight:600}
   .pub .authors .me{color:var(--text);font-weight:600}
-  .pub .plinks{grid-column:2;display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;font-size:.9rem}
+  .pub .plinks{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;font-size:.9rem}
   .pub .plinks a{text-decoration:none}
   .pub .plinks a::before{content:"["}
   .pub .plinks a::after{content:"]"}
@@ -122,11 +127,9 @@
     .news,.pub,.row{grid-template-columns:minmax(0,1fr)}
     .news{row-gap:2px}
     .news .body{margin-bottom:10px}
-    .row .when,.pub .venue{grid-column:1;grid-row:auto}
+    .row .when{grid-column:1;grid-row:auto}
     .row .when{order:-1}
-    .row .inst,.row .sub,.pub h3,.pub .authors,.pub .plinks{grid-column:1}
-    .pub .venue{order:3;margin-top:4px}
-    .pub h3{order:1}.pub .authors{order:2}.pub .plinks{order:4}
+    .row .inst,.row .sub{grid-column:1}
   }
 
   /* ---------- Standalone subpages (news.html, blog) ---------- */
