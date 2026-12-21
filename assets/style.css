@@ -96,8 +96,8 @@
   .pub .thumb{grid-column:1;grid-row:1 / span 4;display:block;aspect-ratio:4 / 3;
               background:#fff;border:1px solid var(--border);overflow:hidden;text-decoration:none}
   .pub .thumb img{width:100%;height:100%;object-fit:contain;display:block}
-  /* A smaller figure pinned to the left of its box. */
-  .pub .thumb.inset img{box-sizing:border-box;padding:10% 22% 10% 4%;object-position:left center}
+  /* A smaller figure, centred in its box. */
+  .pub .thumb.inset img{box-sizing:border-box;padding:10% 13%}
   .pub .thumb.pad img{box-sizing:border-box;padding:0 9%}
   .pub .thumb.blank{display:flex;align-items:center;justify-content:center;
                     font-family:var(--serif);font-size:1.6rem;color:#8b93a1;background:var(--chip-bg)}
