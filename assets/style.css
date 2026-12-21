@@ -91,8 +91,14 @@
   .year{font-family:var(--serif);font-weight:500;font-size:1.3rem;line-height:1.2;color:var(--muted);margin:32px 0 12px}
   .pubnote+.year{margin-top:0}
   .pub+.pub{margin-top:20px;padding-top:18px;border-top:1px solid var(--border)}
-  /* Title, authors, venue, links in one full-width column, like the lab's publication list. */
-  .pub h3,.pub .authors,.pub .venue,.pub .plinks{grid-column:1 / -1}
+  /* A representative figure on the left; title, authors, venue and links beside it,
+     venue after the authors as on the lab's publication list. */
+  .pub .thumb{grid-column:1;grid-row:1 / span 4;display:block;aspect-ratio:4 / 3;
+              background:#fff;border:1px solid var(--border);overflow:hidden;text-decoration:none}
+  .pub .thumb img{width:100%;height:100%;object-fit:contain;display:block}
+  .pub .thumb.blank{display:flex;align-items:center;justify-content:center;
+                    font-family:var(--serif);font-size:1.6rem;color:#8b93a1;background:var(--chip-bg)}
+  .pub h3,.pub .authors,.pub .venue,.pub .plinks{grid-column:2}
   .pub h3{margin:0 0 2px;font-size:1.04rem;font-weight:500;line-height:1.55}
   .pub .authors{color:var(--muted);font-size:.94rem;margin:0;max-width:none}
   .pub .venue{margin:2px 0 0;color:var(--accent);font-weight:500;font-size:.94rem}
@@ -130,6 +136,9 @@
     .row .when{grid-column:1;grid-row:auto}
     .row .when{order:-1}
     .row .inst,.row .sub{grid-column:1}
+    .pub .thumb{grid-row:auto;width:min(100%,280px);margin-bottom:10px}
+    .pub .thumb.blank{display:none}
+    .pub h3,.pub .authors,.pub .venue,.pub .plinks{grid-column:1}
   }
 
   /* ---------- Standalone subpages (news.html, blog) ---------- */
